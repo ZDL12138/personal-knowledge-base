@@ -1,0 +1,17 @@
+title: 我的知识库
+description: 饮品机、电控、机械臂与现场工程经验
+lang: zh-CN
+baseurl: /personal-knowledge-base
+markdown: kramdown
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+exclude:
+  - README.md

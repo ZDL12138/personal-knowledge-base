@@ -1,0 +1,25 @@
+---
+layout: default
+title: 首页
+---
+<div class="topline"><span>个人空间 / 工程知识</span>{% if site.github.repository_url %}<a href="{{ site.github.repository_url }}">查看 GitHub 仓库</a>{% endif %}</div>
+<header class="hero">
+  <p class="eyebrow">PERSONAL ENGINEERING NOTES</p>
+  <h1>把项目经验，整理成能再次使用的知识。</h1>
+  <p class="lead">从饮品机整机架构，到电控、通信、出液计量和机械臂交付。每篇卡片都区分已验证事实与待验证方案，并保留原始资料线索。</p>
+  <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索标题、摘要或标签…" aria-label="搜索知识卡片"><kbd>Ctrl K</kbd></label>
+</header>
+<div class="section-head"><h2>知识卡片</h2><span id="result-count">6 篇</span></div>
+<div class="grid" id="notes-grid">
+  {% assign ordered_notes = site.notes | sort: 'order' %}
+  {% for note in ordered_notes %}
+  <a class="card" href="{{ note.url | relative_url }}" data-search="{{ note.title | append: ' ' | append: note.summary | append: ' ' | append: note.tags | downcase | escape }}">
+    <span class="card-top"><span class="card-num">0{{ note.order }}</span><span class="card-category">{{ note.category | escape }}</span></span>
+    <h3>{{ note.title | escape }}</h3>
+    <p>{{ note.summary | escape }}</p>
+    <span class="card-bottom">{{ note.status | escape }}</span>
+  </a>
+  {% endfor %}
+</div>
+<div class="empty" id="no-results" hidden>没有找到匹配的卡片，试试别的关键词。</div>
+<section class="howto"><h2>如何更新</h2><p>打开卡片，点击“在 GitHub 编辑此页”，修改 Markdown 后提交。要添加新卡片，在仓库的 <code>_notes</code> 文件夹中新建 Markdown 文件，并参考现有卡片填写标题、分类、排序和摘要。</p></section>

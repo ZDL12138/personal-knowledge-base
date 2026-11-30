@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<div class="topline"><a href="{{ '/' | relative_url }}">知识库首页</a><span> / {{ page.category | escape }}</span></div>
+<header class="article-head">
+  <p class="eyebrow">知识卡片 {{ page.order }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="lead">{{ page.summary | escape }}</p>
+  <div class="meta"><span>{{ page.category | escape }}</span><span>整理于 {{ page.updated | escape }}</span><span>{{ page.status | escape }}</span></div>
+  {% if site.github.repository_url %}<a class="button primary" href="{{ site.github.repository_url }}/edit/main/{{ page.path }}">在 GitHub 编辑此页</a>{% endif %}
+</header>
+<article class="prose">{{ content }}</article>
+<footer class="article-foot">
+  <a href="{{ '/' | relative_url }}">返回全部知识卡片</a>
+  {% if site.github.repository_url %}<a href="{{ site.github.repository_url }}/blob/main/{{ page.path }}">查看原始 Markdown</a>{% endif %}
+</footer>
