@@ -95,7 +95,7 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline
 }
 @media (max-width: 620px) {
   .grid { grid-template-columns: 1fr; }
-  .topline { display: block; line-height: 1.8; }
+  .topline { flex-wrap: wrap; gap: 8px 14px; line-height: 1.8; }
   .search kbd { display: none; }
   .card { min-height: 210px; }
   .article-foot { display: grid; }
